@@ -487,7 +487,8 @@ insert into public.jamza_partners (id, name, url, image, tagline, visible, sort)
   ('kobena-africa', 'Kobena Africa', '', '/images/partners/kobena-africa.webp', '', true, 8),
   ('gtp', 'GTP', '', '/images/partners/gtp.webp', 'Life. Styled.', true, 9),
   ('icewise', 'Icewise', '', '/images/partners/icewise.webp', '', true, 10),
-  ('panford', 'Panford', '', '/images/partners/panford.webp', '', true, 11)
+  ('panford', 'Panford', '', '/images/partners/panford.webp', '', true, 11),
+  ('world-g3nius', 'World G3nius', '', '/images/partners/world-g3nius.webp', '', true, 12)
 on conflict (id) do nothing;
 
 insert into public.jamza_products (id, name, section, price, image, sizes, blurb, visible, sort) values

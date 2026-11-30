@@ -21,7 +21,7 @@ export const faqs = [
     a: 'Yes. Every ticket covers the whole day and night, so come for the part you love or stay from 12pm to 5am.',
   },
   { q: 'How do student tickets work?', a: 'Student tickets are GHS 55 and on sale until 18 December.' },
-  { q: 'How do group discounts work?', a: 'Groups of 4 or more get 5% off, from 26 November.' },
+  { q: 'How do group discounts work?', a: 'Groups of 4 or more get 5% off.' },
   { q: 'Can I buy tickets at the gate?', a: 'Yes — gate tickets are GHS 120, on 19 December only.' },
   {
     q: 'Where does the shuttle leave from?',

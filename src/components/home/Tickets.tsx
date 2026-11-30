@@ -164,7 +164,7 @@ export function Tickets({ ticketUrl, communityPrice }: { ticketUrl: string | nul
                 Rolling {festival.groupDeal.minimum}+ deep?
               </p>
               <p className="text-cream/75">
-                Groups of {festival.groupDeal.minimum} or more get {festival.groupDeal.discount}% off, from 26 November.
+                Groups of {festival.groupDeal.minimum} or more get {festival.groupDeal.discount}% off.
               </p>
             </div>
           </div>
