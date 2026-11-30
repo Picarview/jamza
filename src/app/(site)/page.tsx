@@ -17,14 +17,14 @@ import { Letter } from '@/components/home/Letter';
 export const revalidate = 60;
 
 export default async function Home() {
-  const { lineup, posts, settings } = await getPublicContent();
+  const { lineup, posts, settings, tickets } = await getPublicContent();
   return (
     <>
       <JsonLd data={festivalEvent(lineup, settings.ticketUrl)} />
       <Hero ticketUrl={settings.ticketUrl} />
       <WhatIs />
       <TheNight />
-      <Tickets ticketUrl={settings.ticketUrl} communityPrice={settings.communityPrice} />
+      <Tickets ticketUrl={settings.ticketUrl} communityPrice={settings.communityPrice} tickets={tickets} />
       <Lineup artists={lineup} />
       <HouseBand />
       <DressCode />

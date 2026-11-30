@@ -125,6 +125,7 @@ export async function submitForm(kind: FormKind, _: LetterState, form: FormData)
         expired: { status: 'error', message: 'That code has expired.' },
         used: { status: 'error', message: 'That code has already been used.' },
         already: { status: 'error', message: 'You’ve already claimed this code — check your email.' },
+        checkout: { status: 'error', message: 'That’s a discount code. Use it when you buy your ticket on the Tickets page.' },
       };
       // A discount code returns its ticket price, e.g. "price:75".
       const discounted = /^price:(\d+(?:\.\d+)?)$/.exec(String(data));

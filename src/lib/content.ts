@@ -2,7 +2,7 @@ import 'server-only';
 import { cache } from 'react';
 import { ShoppingBag01Icon } from '@hugeicons/core-free-icons';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { festival } from '@/content/festival';
+import { festival, type TicketType } from '@/content/festival';
 import { vendors } from '@/content/join';
 import { lineup as staticLineup, type LineupArtist, type Photo } from '@/content/lineup';
 import { starterPartners } from '@/content/partners';
@@ -142,10 +142,28 @@ function toProduct(row: Row): Product {
   };
 }
 
+/* ---------- Ticket types ---------- */
+
+const iso = (v: unknown) => (typeof v === 'string' && v ? new Date(v).toISOString() : undefined);
+
+function toTicketType(row: Row): TicketType {
+  return {
+    id: str(row.id),
+    name: str(row.name),
+    price: row.price === null || row.price === undefined ? null : Number(row.price),
+    note: str(row.note),
+    startsAt: iso(row.starts_at),
+    endsAt: iso(row.ends_at),
+    online: Boolean(row.online),
+    group: Boolean(row.group_discount),
+  };
+}
+
 /* ---------- Public content ---------- */
 
 export type PublicContent = {
   posts: Post[];
+  tickets: TicketType[];
   lineup: LineupArtist[];
   partners: PartnerTag[];
   products: Product[];
@@ -155,11 +173,15 @@ export type PublicContent = {
 
 const staticPartners: PartnerTag[] = starterPartners.map((p) => ({ id: p.id, name: p.name, url: p.url, image: p.image ?? '', tagline: p.tagline }));
 
+// Ticket types are always live: prices and sales windows are enforced by the database at checkout.
+const ticketTypes = (client: SupabaseClient) =>
+  attempt('ticket types', async () => (await listAll(client, 'jamza_ticket_types', 'sort')).map(toTicketType), festival.tickets);
+
 export const getPublicContent = cache(async (): Promise<PublicContent> => {
   const client = getPublicClient();
   if (!client || !LIVE_CONTENT) {
     // Announcements were already managed in Supabase before the 2026 rebuild; keep reading them.
-    const [posts, shopItems] = client
+    const [posts, shopItems, tickets] = client
       ? await Promise.all([
           attempt(
             'posts',
@@ -169,10 +191,12 @@ export const getPublicContent = cache(async (): Promise<PublicContent> => {
           // Shop and merch are managed in the admin. An empty result is real (nothing on sale right
           // now); only an unreachable database falls back to the content file.
           attempt('products', async () => (await listAll(client, 'jamza_products', 'sort')).map(toProduct), staticProducts),
+          ticketTypes(client),
         ])
-      : [{ value: [] as Post[] }, { value: staticProducts, live: false }];
+      : [{ value: [] as Post[] }, { value: staticProducts, live: false }, { value: festival.tickets, live: false }];
     return {
       posts: posts.value.sort((a, b) => b.date.localeCompare(a.date)),
+      tickets: tickets.value.length ? tickets.value : festival.tickets,
       lineup: staticLineup,
       partners: staticPartners,
       products: shopItems.value,
@@ -180,7 +204,7 @@ export const getPublicContent = cache(async (): Promise<PublicContent> => {
       live: { lineup: false, partners: false, products: Boolean(shopItems.live), settings: false },
     };
   }
-  const [settings, artists, partners, products, posts] = await Promise.all([
+  const [settings, artists, partners, products, posts, tickets] = await Promise.all([
     attempt('settings', async () => {
       const { data, error } = await client.from('jamza_settings').select('*').eq('id', 'site').single();
       if (error) throw error;
@@ -194,11 +218,13 @@ export const getPublicContent = cache(async (): Promise<PublicContent> => {
       async () => (await listAll(client, 'jamza_posts', 'created_at', (q) => q.eq('status', 'Published'))) as unknown as Post[],
       [] as Post[],
     ),
+    ticketTypes(client),
   ]);
   // An empty table means "not set up yet", not "show nothing".
   const pick = <T,>(r: { value: T[]; live: boolean }, fallback: T[]) => (r.value.length ? r.value : fallback);
   return {
     posts: posts.value.sort((a, b) => b.date.localeCompare(a.date)),
+    tickets: pick(tickets, festival.tickets),
     lineup: pick(artists, staticLineup),
     partners: pick(partners, staticPartners),
     products: pick(products, staticProducts),

@@ -4,6 +4,7 @@ import {
   Clock01Icon,
   Dress01Icon,
   HourglassIcon,
+  Ticket02Icon,
   Location01Icon,
   UserGroupIcon,
 } from '@hugeicons/core-free-icons';
@@ -73,9 +74,17 @@ function Stub({ ticket, index }: { ticket: Ticket; index: number }) {
   );
 }
 
-export function Tickets({ ticketUrl, communityPrice }: { ticketUrl: string | null; communityPrice: number | null }) {
-  // The Break Time Community price is set in the admin; everything else comes from the festival brief.
-  const tickets = festival.tickets.map((t) =>
+export function Tickets({
+  ticketUrl,
+  communityPrice,
+  tickets: types,
+}: {
+  ticketUrl: string | null;
+  communityPrice: number | null;
+  tickets: Ticket[];
+}) {
+  // Ticket types come from the database (the same prices checkout charges).
+  const tickets = types.map((t) =>
     t.id === 'community' && communityPrice !== null ? { ...t, price: communityPrice, note: 'Till 18 Dec' } : t,
   );
   const featured = tickets.find((t) => t.featured);
@@ -149,10 +158,28 @@ export function Tickets({ ticketUrl, communityPrice }: { ticketUrl: string | nul
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((ticket, i) => (
             <li key={ticket.id}>
-              <Stub ticket={ticket} index={i} />
+              {(ticket.online || ticket.id === 'community') && ticketUrl?.startsWith('/') ? (
+                <a
+                  href={ticket.id === 'community' ? `${ticketUrl}?type=regular&code=1` : `${ticketUrl}?type=${ticket.id}`}
+                  aria-label={`Buy ${ticket.name} tickets`}
+                  className="block h-full"
+                >
+                  <Stub ticket={ticket} index={i} />
+                </a>
+              ) : (
+                <Stub ticket={ticket} index={i} />
+              )}
             </li>
           ))}
         </ul>
+
+        {ticketUrl && (
+          <div className="mt-10 flex justify-center">
+            <a href={ticketUrl} className="btn bg-lime px-8 py-4 text-lg text-black shadow-[5px_6px_0_#000] transition-transform hover:-rotate-1 hover:scale-105">
+              <Icon icon={Ticket02Icon} size={20} /> Buy tickets
+            </a>
+          </div>
+        )}
 
         <Reveal className="mt-12 flex flex-col items-start justify-between gap-6 rounded-[2rem] border-2 border-dashed border-lime/50 p-6 sm:flex-row sm:items-center sm:p-8">
           <div className="flex items-center gap-4">
@@ -169,8 +196,8 @@ export function Tickets({ ticketUrl, communityPrice }: { ticketUrl: string | nul
             </div>
           </div>
           {ticketUrl ? (
-            <a href={ticketUrl} target="_blank" rel="noopener noreferrer" className="btn bg-lime text-black shadow-[4px_5px_0_#000]">
-              Get tickets <Icon icon={ArrowUpRight01Icon} size={18} />
+            <a href={`${ticketUrl}${ticketUrl.startsWith('/') ? '?type=regular' : ''}`} className="btn bg-lime text-black shadow-[4px_5px_0_#000]">
+              Buy for the group <Icon icon={ArrowUpRight01Icon} size={18} />
             </a>
           ) : (
             <a href="#letter" className="btn bg-lime text-black shadow-[4px_5px_0_#000]">

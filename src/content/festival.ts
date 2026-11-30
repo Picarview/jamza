@@ -2,6 +2,18 @@
  * JAMZA! FESTIVAL 2026 — copy taken from the official carousel creative.
  * Fill in the TODO fields as soon as they are confirmed; the site adapts automatically.
  */
+export type TicketType = {
+  id: string;
+  name: string;
+  price: number | null;
+  note: string; // sales window
+  startsAt?: string;
+  endsAt?: string;
+  featured?: boolean;
+  online?: boolean; // can be bought on the site
+  group?: boolean; // group discount applies (4 or more)
+};
+
 export const festival = {
   name: 'JAMZA! FESTIVAL',
   edition: '2026',
@@ -35,23 +47,16 @@ export const festival = {
   instagram: { url: 'https://www.instagram.com/jamza_festival/', handle: '@jamza_festival' },
   tiktok: { url: 'https://www.tiktok.com/@jamzafestival', handle: '@jamzafestival' },
   facebook: { url: 'https://www.facebook.com/profile.php?id=61594600203132', handle: 'JAMZA! Festival' },
-  ticketUrl: null as string | null, // TODO: checkout link — until then, ticket buttons scroll to #tickets
+  // Checkout on this site (orders paid by MoMo / bank, confirmed in the admin).
+  ticketUrl: '/tickets' as string | null,
   currency: 'GHC',
   tickets: [
-    { id: 'student', name: 'Student', price: 55, note: 'Till 18 Dec', endsAt: '2026-12-18T23:59:59Z' },
-    { id: 'regular', name: 'Regular', price: 100, note: 'Till 18 Dec', endsAt: '2026-12-18T23:59:59Z' },
-    { id: 'vip', name: 'VIP', price: 200, note: 'Till 18 Dec', endsAt: '2026-12-18T23:59:59Z' },
+    { id: 'student', online: true, name: 'Student', price: 55, note: 'Till 18 Dec', endsAt: '2026-12-18T23:59:59Z' },
+    { id: 'regular', online: true, group: true, name: 'Regular', price: 100, note: 'Till 18 Dec', endsAt: '2026-12-18T23:59:59Z' },
+    { id: 'vip', online: true, group: true, name: 'VIP', price: 200, note: 'Till 18 Dec', endsAt: '2026-12-18T23:59:59Z' },
     { id: 'gate', name: 'At the Gate', price: 120, note: '19 Dec only', startsAt: '2026-12-19T00:00:00Z' },
     { id: 'community', name: 'Break Time Community', price: 75, note: '25% off · community code', endsAt: '2026-12-18T23:59:59Z' },
-  ] as {
-    id: string;
-    name: string;
-    price: number | null;
-    note: string; // sales window
-    startsAt?: string;
-    endsAt?: string;
-    featured?: boolean;
-  }[],
+  ] as TicketType[],
   // Every ticket covers all three parts of the night.
   allAccess: 'Every ticket covers all three parts: Break Time, The Concert and The After Party.',
   groupDeal: { minimum: 4, discount: 5, opensAt: '2026-11-26T00:00:00Z' },

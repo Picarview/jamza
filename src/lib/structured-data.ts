@@ -56,7 +56,7 @@ export function festivalEvent(artists: LineupArtist[], ticketUrl: string | null)
             price: t.price,
             priceCurrency: 'GHS',
             availability: 'https://schema.org/InStock',
-            url: ticketUrl ?? `${siteUrl}/#tickets`,
+            url: ticketUrl ? (ticketUrl.startsWith('/') ? `${siteUrl}${ticketUrl}` : ticketUrl) : `${siteUrl}/#tickets`,
             validFrom: '2026-11-01T00:00:00+00:00',
             ...(t.endsAt ? { validThrough: t.endsAt } : {}),
           })),

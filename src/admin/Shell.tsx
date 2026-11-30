@@ -11,6 +11,8 @@ import {
   GiftIcon,
   HandshakeIcon,
   InboxIcon,
+  Invoice01Icon,
+  QrCodeIcon,
   Mic01Icon,
   RefreshIcon,
   Settings01Icon,
@@ -26,6 +28,8 @@ import type { CollectionKey } from './types';
 const nav: { href: string; label: string; icon: typeof InboxIcon; data?: CollectionKey | 'settings' }[] = [
   { href: '/admin', label: 'Overview', icon: DashboardSquare01Icon },
   { href: '/admin/inbox', label: 'Inbox', icon: InboxIcon, data: 'messages' },
+  { href: '/admin/orders', label: 'Orders', icon: Invoice01Icon },
+  { href: '/admin/check-in', label: 'Check-in', icon: QrCodeIcon },
   { href: '/admin/vouchers', label: 'Vouchers', icon: Ticket02Icon, data: 'vouchers' },
   { href: '/admin/shop', label: 'Shop', icon: ShoppingBag01Icon, data: 'products' },
   { href: '/admin/merch', label: 'Merch', icon: GiftIcon, data: 'products' },
