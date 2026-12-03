@@ -8,6 +8,7 @@ import { festival } from '@/content/festival';
 import { Countdown } from '../Countdown';
 import { Icon } from '../Icon';
 import { UssdCode } from '../UssdCode';
+import { linkProps } from '@/lib/links';
 
 /**
  * "Lights down" — the moment before the show. Full-bleed stage photography crossfades
@@ -170,6 +171,7 @@ export function Hero({ ticketUrl }: { ticketUrl: string | null }) {
           <div className="flex gap-2 sm:col-span-2 lg:col-span-1 lg:justify-self-end">
             <a
               href={ticketHref}
+              {...linkProps(ticketHref)}
                             className="btn droplet flex-1 justify-center text-plum lg:flex-none"
             >
               <Icon icon={Ticket01Icon} size={18} />

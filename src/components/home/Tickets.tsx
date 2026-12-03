@@ -12,6 +12,7 @@ import { festival } from '@/content/festival';
 import { Icon } from '../Icon';
 import { Reveal } from '../Reveal';
 import { UssdCode } from '../UssdCode';
+import { isExternal, linkProps } from '@/lib/links';
 import { VoucherBox } from './VoucherBox';
 
 type Ticket = (typeof festival.tickets)[number];
@@ -165,9 +166,16 @@ export function Tickets({
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((ticket, i) => (
             <li key={ticket.id}>
-              {(ticket.online || ticket.id === 'community') && ticketUrl?.startsWith('/') ? (
+              {ticketUrl && (isExternal(ticketUrl) || ticket.online || ticket.id === 'community') && ticket.id !== 'gate' ? (
                 <a
-                  href={ticket.id === 'community' ? `${ticketUrl}?type=regular&code=1` : `${ticketUrl}?type=${ticket.id}`}
+                  href={
+                    isExternal(ticketUrl)
+                      ? ticketUrl
+                      : ticket.id === 'community'
+                        ? `${ticketUrl}?type=regular&code=1`
+                        : `${ticketUrl}?type=${ticket.id}`
+                  }
+                  {...linkProps(ticketUrl)}
                   aria-label={`Buy ${ticket.name} tickets`}
                   className="block h-full"
                 >
@@ -182,8 +190,13 @@ export function Tickets({
 
         {ticketUrl && (
           <div className="mt-10 flex justify-center">
-            <a href={ticketUrl} className="btn bg-lime px-8 py-4 text-lg text-black shadow-[5px_6px_0_#000] transition-transform hover:-rotate-1 hover:scale-105">
-              <Icon icon={Ticket02Icon} size={20} /> Buy tickets
+            <a
+              href={ticketUrl}
+              {...linkProps(ticketUrl)}
+              className="btn bg-lime px-8 py-4 text-lg text-black shadow-[5px_6px_0_#000] transition-transform hover:-rotate-1 hover:scale-105"
+            >
+              <Icon icon={Ticket02Icon} size={20} /> {isExternal(ticketUrl) ? `Buy on ${festival.ticketPartner}` : 'Buy tickets'}
+              {isExternal(ticketUrl) && <Icon icon={ArrowUpRight01Icon} size={18} />}
             </a>
           </div>
         )}
@@ -203,7 +216,11 @@ export function Tickets({
             </div>
           </div>
           {ticketUrl ? (
-            <a href={`${ticketUrl}${ticketUrl.startsWith('/') ? '?type=regular' : ''}`} className="btn bg-lime text-black shadow-[4px_5px_0_#000]">
+            <a
+              href={`${ticketUrl}${ticketUrl.startsWith('/') ? '?type=regular' : ''}`}
+              {...linkProps(ticketUrl)}
+              className="btn bg-lime text-black shadow-[4px_5px_0_#000]"
+            >
               Buy for the group <Icon icon={ArrowUpRight01Icon} size={18} />
             </a>
           ) : (

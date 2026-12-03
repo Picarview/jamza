@@ -50,8 +50,10 @@ export const festival = {
   youtube: { url: 'https://www.youtube.com/@JAMZAFestival', handle: '@JAMZAFestival' },
   // Buy tickets by USSD on any phone (shown in the hero, the Tickets section and /tickets).
   ussd: '*365*88*147#' as string | null,
-  // Checkout on this site (orders paid by MoMo / bank, confirmed in the admin).
-  ticketUrl: '/tickets' as string | null,
+  // Live ticket sales on Aya Tickets. (The site's own checkout at /tickets is built but switched off:
+  // set this back to '/tickets' and fill in src/content/payments.ts to use it instead.)
+  ticketUrl: 'https://ayatickets.com/en/event/jamza-festival' as string | null,
+  ticketPartner: 'Aya Tickets',
   currency: 'GHC',
   tickets: [
     { id: 'student', online: true, name: 'Student', price: 55, note: 'Till 18 Dec', endsAt: '2026-12-18T23:59:59Z' },

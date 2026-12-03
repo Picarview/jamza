@@ -22,6 +22,7 @@ import {
 } from '@hugeicons/core-free-icons';
 import { festival } from '@/content/festival';
 import { Icon } from './Icon';
+import { linkProps } from '@/lib/links';
 import { brand } from './Brand';
 
 /** Home-page sections (scroll-tracked) mixed with full pages. */
@@ -156,6 +157,7 @@ export function PillNav({ ticketUrl }: { ticketUrl: string | null }) {
           <div className="flex items-center gap-2">
             <a
               href={ticketHref}
+              {...linkProps(ticketHref)}
                             className="hidden items-center gap-2 rounded-full bg-tomato px-4 py-2.5 text-sm font-bold text-cream shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] transition-transform duration-300 ease-[var(--ease-spring)] hover:-rotate-2 hover:scale-105 sm:flex"
             >
               <span className="relative flex size-2.5">

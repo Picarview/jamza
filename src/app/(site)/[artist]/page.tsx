@@ -14,6 +14,7 @@ import { brand } from '@/components/Brand';
 import { Icon } from '@/components/Icon';
 import { JsonLd } from '@/components/JsonLd';
 import { Reveal } from '@/components/Reveal';
+import { linkProps } from '@/lib/links';
 import { festival } from '@/content/festival';
 import type { LineupArtist } from '@/content/lineup';
 import { getArtist, getPublicContent } from '@/lib/content';
@@ -125,7 +126,7 @@ export default async function ArtistPage({ params }: Props) {
                   <Icon icon={InstagramIcon} size={18} /> @{artist.handle}
                 </a>
               )}
-              <Link href="/tickets" className="btn btn-ghost">
+              <Link href={festival.ticketUrl ?? '/tickets'} {...linkProps(festival.ticketUrl)} className="btn btn-ghost">
                 <Icon icon={Ticket01Icon} size={18} /> Get tickets
               </Link>
             </Reveal>
