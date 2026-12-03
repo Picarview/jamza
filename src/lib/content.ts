@@ -103,7 +103,7 @@ function toArtist(row: Row, i: number): LineupArtist {
     slug,
     name: str(row.name),
     role: str(row.role),
-    tier: row.tier === 'guest' ? 'guest' : 'main',
+    tier: row.tier === 'guest' ? 'guest' : row.tier === 'dj' ? 'dj' : 'main',
     handle,
     image,
     url: handle ? `https://www.instagram.com/${handle}/` : '',

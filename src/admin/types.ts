@@ -45,7 +45,7 @@ export type Artist = {
   slug: string;
   name: string;
   role: string;
-  tier: 'main' | 'guest';
+  tier: 'main' | 'guest' | 'dj';
   handle: string;
   image: string;
   bio: string;

@@ -7,6 +7,7 @@ import {
   Linkedin01Icon,
   Mail01Icon,
   TiktokIcon,
+  YoutubeIcon,
 } from '@hugeicons/core-free-icons';
 import { festival } from '@/content/festival';
 import { safeUrl } from '@/lib/safe-url';
@@ -21,6 +22,7 @@ export function Footer({ settings, partners }: { settings: Settings; partners: P
     { label: 'Instagram', url: safeUrl(settings.instagram) || festival.instagram.url, icon: InstagramIcon },
     { label: 'TikTok', url: festival.tiktok.url, icon: TiktokIcon },
     { label: 'Facebook', url: festival.facebook.url, icon: Facebook01Icon },
+    { label: 'YouTube', url: festival.youtube.url, icon: YoutubeIcon },
     { label: 'LinkedIn', url: safeUrl(settings.linkedin), icon: Linkedin01Icon },
   ].filter((s) => s.url);
 

@@ -194,7 +194,7 @@ export function Lineup() {
         }}
         columns={[
           { label: 'Artist', cell: (a) => <span className="flex items-center gap-3">{thumb(a.image, true)}{a.name}</span> },
-          { label: 'Billing', cell: (a) => <Badge tone={a.tier === 'main' ? 'plum' : 'gold'}>{a.tier === 'main' ? 'Main' : 'Special guest'}</Badge> },
+          { label: 'Billing', cell: (a) => <Badge tone={a.tier === 'main' ? 'plum' : a.tier === 'dj' ? 'green' : 'gold'}>{a.tier === 'main' ? 'Main' : a.tier === 'dj' ? 'DJ' : 'Special guest'}</Badge> },
           { label: 'Role', wrap: true, cell: (a) => <span className="text-plum/70">{a.role}</span> },
           { label: 'Instagram', from: 'xl', cell: (a) => <span className="text-plum/70">@{a.handle}</span> },
           { label: 'Page', from: 'xl', cell: (a) => <span className="whitespace-nowrap text-plum/50">/{a.slug}</span> },
@@ -210,6 +210,7 @@ export function Lineup() {
             options: [
               { value: 'main', label: 'Main artist' },
               { value: 'guest', label: 'Special guest' },
+              { value: 'dj', label: 'DJ (After Party)' },
             ],
           },
           { name: 'role', label: 'Role', placeholder: 'e.g. Neo Afro-soul vocalist' },

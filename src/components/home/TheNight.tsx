@@ -98,6 +98,28 @@ function ActPanel({ act, index }: { act: Act; index: number }) {
           ))}
         </div>
       </div>
+
+      {'gallery' in act && act.gallery.length > 0 && (
+        <Reveal delay={0.1} className="relative mt-20">
+          <p className="mx-auto max-w-6xl px-4 text-sm font-bold uppercase tracking-[0.16em] text-cream/75 sm:px-6">From {act.title} · swipe</p>
+          <ul
+            className="mt-5 flex snap-x snap-mandatory gap-5 overflow-x-auto py-4 pl-4 pr-4 [scrollbar-width:none] sm:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] [&::-webkit-scrollbar]:hidden"
+            aria-label={`Photos from ${act.title}`}
+          >
+            {act.gallery.map((img, i) => (
+              <li key={img.src} className="w-44 shrink-0 snap-start sm:w-56">
+                <div
+                  className={`overflow-hidden rounded-[1.5rem] border-[5px] border-peach shadow-[8px_10px_0_rgb(0_0_0/0.28)] transition-transform duration-500 ease-[var(--ease-spring)] hover:rotate-0 hover:scale-[1.03] ${
+                    i % 2 ? 'rotate-2' : '-rotate-2'
+                  }`}
+                >
+                  <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(min-width: 640px) 14rem, 11rem" className="aspect-[2/3] h-auto w-full object-cover" />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      )}
     </article>
   );
 }

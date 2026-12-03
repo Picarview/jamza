@@ -64,7 +64,7 @@ export default async function ArtistPage({ params }: Props) {
   const prev = lineup[(index - 1 + lineup.length) % lineup.length];
   const next = lineup[(index + 1) % lineup.length];
   const [cover, ...gallery] = artist.photos;
-  const tierLabel = artist.tier === 'main' ? 'Main artist' : 'Special guest';
+  const tierLabel = artist.tier === 'main' ? 'Main artist' : artist.tier === 'dj' ? 'After Party DJ' : 'Special guest';
 
   return (
     <>
@@ -76,7 +76,7 @@ export default async function ArtistPage({ params }: Props) {
           description: artist.bio[0] ?? artist.role,
           url: `${siteUrl}/${artist.slug}`,
           ...(cover ? { image: `${siteUrl}${cover.src}` } : {}),
-          sameAs: [artist.url],
+          ...(artist.url ? { sameAs: [artist.url] } : {}),
           performerIn: { '@id': `${siteUrl}/#event` },
         }}
       />
@@ -120,10 +120,12 @@ export default async function ArtistPage({ params }: Props) {
             </Reveal>
 
             <Reveal delay={0.1} className="mt-8 flex flex-wrap gap-3">
-              <a href={artist.url} target="_blank" rel="noopener noreferrer" className="btn btn-cream">
-                <Icon icon={InstagramIcon} size={18} /> @{artist.handle}
-              </a>
-              <Link href="/#tickets" className="btn btn-ghost">
+              {artist.url && (
+                <a href={artist.url} target="_blank" rel="noopener noreferrer" className="btn btn-cream">
+                  <Icon icon={InstagramIcon} size={18} /> @{artist.handle}
+                </a>
+              )}
+              <Link href="/tickets" className="btn btn-ghost">
                 <Icon icon={Ticket01Icon} size={18} /> Get tickets
               </Link>
             </Reveal>

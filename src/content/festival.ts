@@ -47,6 +47,7 @@ export const festival = {
   instagram: { url: 'https://www.instagram.com/jamza_festival/', handle: '@jamza_festival' },
   tiktok: { url: 'https://www.tiktok.com/@jamzafestival', handle: '@jamzafestival' },
   facebook: { url: 'https://www.facebook.com/profile.php?id=61594600203132', handle: 'JAMZA! Festival' },
+  youtube: { url: 'https://www.youtube.com/@JAMZAFestival', handle: '@JAMZAFestival' },
   // Checkout on this site (orders paid by MoMo / bank, confirmed in the admin).
   ticketUrl: '/tickets' as string | null,
   currency: 'GHC',
@@ -76,8 +77,18 @@ export const festival = {
       kicker: 'Pause. Unwind. Play.',
       theme: 'orange',
       images: [
-        { src: '/images/festival/break-time.webp', alt: 'A guest laughing during the Break Time segment' },
-        { src: '/images/festival/hero-singer.webp', alt: 'A performer in red light' },
+        { src: '/images/festival/break-time-1.webp', alt: 'Guests drawing and painting together, one in a skeleton costume' },
+        { src: '/images/festival/break-time-6.webp', alt: 'Two guests playing a game of Jenga' },
+      ],
+      // Portrait photos from Break Time, shown as a swipeable strip under the act.
+      gallery: [
+        { src: '/images/festival/break-time-1.webp', alt: 'Guests drawing and painting together', width: 931, height: 1400 },
+        { src: '/images/festival/break-time-2.webp', alt: 'A singer performing under purple stage lights', width: 930, height: 1400 },
+        { src: '/images/festival/break-time-3.webp', alt: 'Two guests dressed up in a trench coat and a waistcoat', width: 851, height: 1280 },
+        { src: '/images/festival/break-time-4.webp', alt: 'Guests in costume relaxing on a printed mat', width: 930, height: 1400 },
+        { src: '/images/festival/break-time-5.webp', alt: 'A room full of guests painting at an evening session', width: 930, height: 1400 },
+        { src: '/images/festival/break-time-6.webp', alt: 'Two guests playing a game of Jenga', width: 930, height: 1400 },
+        { src: '/images/festival/break-time-7.webp', alt: 'A guest posing in white angel wings', width: 930, height: 1400 },
       ],
       body: [
         'A welcoming space to pause, unwind and have fun amidst everything happening in the world — for people who care about art in all its forms, mental well-being, and community.',

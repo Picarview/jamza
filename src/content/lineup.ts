@@ -3,6 +3,7 @@
  * Each artist gets a page at /<slug>. Internal booking notes are deliberately not published.
  * Updated 19 Nov: Esi Baby out; MVSSY ("Massy") joins the main artists; Qany joins the guests.
  * Updated 24 Nov: photos and bios for Akoto and QANY.
+ * Updated 3 Dec: Akoto out; Eazy D joins as an After Party DJ (tier 'dj').
  */
 export type Photo = { src: string; width: number; height: number };
 
@@ -11,7 +12,7 @@ export type LineupArtist = {
   slug: string;
   name: string;
   role: string;
-  tier: 'main' | 'guest';
+  tier: 'main' | 'guest' | 'dj';
   image: string;
   url: string; // Instagram
   handle: string;
@@ -154,19 +155,6 @@ const entries: Entry[] = [
     ],
   },
   {
-    slug: 'akoto',
-    name: 'Akoto',
-    role: 'Songwriter, performer & writer',
-    tier: 'guest',
-    handle: 'divaakoto',
-    photos: [photo('akoto', 1069, 1600)],
-    bio: [
-      'Akoto is a multidisciplinary creative hailing from Kumasi, Ghana. She is skilled in songwriting, live music performances, and creative writing.',
-      'With experience in the entertainment industry since the age of 15, Akoto is known for blending genres and embracing diverse facets of creativity, setting her apart from industry norms. She champions women’s empowerment, collaboration, and fearlessness through her work.',
-      'Her mission is rooted in creativity, representing freedom, multi-dimensionality, and the spirit of a global icon.',
-    ],
-  },
-  {
     slug: 'leuce',
     name: 'Leuce',
     role: 'Poet, writer & artist · Founder of Break Time',
@@ -215,13 +203,27 @@ const entries: Entry[] = [
       'QANY is a Ghanaian beatboxer, photographer and drummer. She is the CEO of QANY’s Hub, a hub that provides photography, music classes and swimming lessons.',
     ],
   },
+  // After Party DJs
+  {
+    slug: 'eazy-d',
+    name: 'Eazy D',
+    role: 'DJ & curator · Eazy D Soundsystem',
+    tier: 'dj',
+    handle: '',
+    photos: [photo('eazy-d', 1200, 1600)],
+    bio: [
+      'Eazy D is an Enby creative, DJ and curator from Accra, Ghana. They’re rooted in the creative ecosystem and alternative underground scene in Accra, working and collaborating with women and queer creatives.',
+      'Sonically, Eazy D plays African Electronic Dance Music with a highlight on Ghanaian electronic and alternative music, blending genres with a focus on pushing the sounds of young and seasoned Ghanaian artists.',
+      'Eazy D owns and runs one of the only women-led sound systems in Accra, Eazy D Soundsystem, which also facilitates DJ workshops and trainings for women and nonbinary DJs and women in sound. They also curate GBUSHKE, an alternative rave experience.',
+    ],
+  },
 ];
 
 export const lineup: LineupArtist[] = entries.map((e, i) => ({
   ...e,
   id: e.slug,
   image: e.photos[0]?.src ?? '',
-  url: ig(e.handle),
+  url: e.handle ? ig(e.handle) : '',
   accent: accents[i % accents.length],
 }));
 

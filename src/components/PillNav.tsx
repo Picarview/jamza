@@ -11,6 +11,7 @@ import {
   Facebook01Icon,
   InstagramIcon,
   TiktokIcon,
+  YoutubeIcon,
   Location01Icon,
   Mail01Icon,
   Menu01Icon,
@@ -243,6 +244,7 @@ export function PillNav({ ticketUrl }: { ticketUrl: string | null }) {
                 { href: festival.instagram.url, icon: InstagramIcon, label: festival.instagram.handle, aria: 'Instagram' },
                 { href: festival.tiktok.url, icon: TiktokIcon, label: 'TikTok', aria: 'TikTok' },
                 { href: festival.facebook.url, icon: Facebook01Icon, label: 'Facebook', aria: 'Facebook' },
+                { href: festival.youtube.url, icon: YoutubeIcon, label: 'YouTube', aria: 'YouTube' },
               ].map((s) => (
                 <a
                   key={s.aria}
