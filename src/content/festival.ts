@@ -48,6 +48,8 @@ export const festival = {
   tiktok: { url: 'https://www.tiktok.com/@jamzafestival', handle: '@jamzafestival' },
   facebook: { url: 'https://www.facebook.com/profile.php?id=61594600203132', handle: 'JAMZA! Festival' },
   youtube: { url: 'https://www.youtube.com/@JAMZAFestival', handle: '@JAMZAFestival' },
+  // Buy tickets by USSD on any phone (shown in the hero, the Tickets section and /tickets).
+  ussd: '*365*88*147#' as string | null,
   // Checkout on this site (orders paid by MoMo / bank, confirmed in the admin).
   ticketUrl: '/tickets' as string | null,
   currency: 'GHC',

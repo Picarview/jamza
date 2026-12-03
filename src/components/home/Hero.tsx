@@ -7,6 +7,7 @@ import { ArrowDown01Icon, Location01Icon, Ticket01Icon } from '@hugeicons/core-f
 import { festival } from '@/content/festival';
 import { Countdown } from '../Countdown';
 import { Icon } from '../Icon';
+import { UssdCode } from '../UssdCode';
 
 /**
  * "Lights down" — the moment before the show. Full-bleed stage photography crossfades
@@ -183,6 +184,17 @@ export function Hero({ ticketUrl }: { ticketUrl: string | null }) {
             </a>
           </div>
         </motion.div>
+
+        {festival.ussd && (
+          <motion.div
+            className="mt-5"
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.3, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <UssdCode variant="pill" />
+          </motion.div>
+        )}
 
         {/* Scene index — doubles as a preview of the running order. */}
         <div

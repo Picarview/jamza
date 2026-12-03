@@ -3,6 +3,7 @@ import { BankIcon, Mail01Icon, Ticket02Icon } from '@hugeicons/core-free-icons';
 import { Icon } from '@/components/Icon';
 import { PageHeader } from '@/components/PageHeader';
 import { Reveal } from '@/components/Reveal';
+import { UssdCode } from '@/components/UssdCode';
 import { Checkout, type CheckoutTicket } from '@/components/tickets/Checkout';
 import { festival } from '@/content/festival';
 import { payments, ticketSalesOpen } from '@/content/payments';
@@ -59,18 +60,23 @@ export default async function TicketsPage({ searchParams }: { searchParams: Prom
       <section className="bg-night py-20 sm:py-24">
         <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-[1.25fr_0.75fr]">
           <Reveal>
+            {festival.ussd && (
+              <div className="mb-8">
+                <UssdCode tone="light" />
+              </div>
+            )}
             {ticketSalesOpen && live ? (
               <Checkout tickets={options} initial={type} askCode={code === '1'} />
             ) : (
               <div className="rounded-[2rem] bg-cream p-8 text-plum shadow-[14px_18px_0_rgb(0_0_0/0.3)] sm:p-10">
                 <p className="eyebrow text-tomato">Almost time</p>
-                <p className="display mt-3 text-5xl">Ticket sales open very soon</p>
+                <p className="display mt-3 text-5xl">{festival.ussd ? 'Online checkout opens soon' : 'Ticket sales open very soon'}</p>
                 <p className="mt-4 max-w-md text-plum/75">
-                  We’re setting up payments now. Follow{' '}
+                  {festival.ussd ? `Buy now with ${festival.ussd} on any phone. ` : 'We’re setting up payments now. '}Follow{' '}
                   <a href={festival.instagram.url} className="font-bold underline underline-offset-4" target="_blank" rel="noopener noreferrer">
                     {festival.instagram.handle}
                   </a>{' '}
-                  for the announcement.
+                  for updates.
                 </p>
               </div>
             )}

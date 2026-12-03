@@ -11,6 +11,7 @@ import {
 import { festival } from '@/content/festival';
 import { Icon } from '../Icon';
 import { Reveal } from '../Reveal';
+import { UssdCode } from '../UssdCode';
 import { VoucherBox } from './VoucherBox';
 
 type Ticket = (typeof festival.tickets)[number];
@@ -154,7 +155,13 @@ export function Tickets({
           )}
         </div>
 
-        <p className="mt-20 text-center font-semibold text-lime">{festival.allAccess}</p>
+        {festival.ussd && (
+          <Reveal className="mt-16">
+            <UssdCode />
+          </Reveal>
+        )}
+
+        <p className={`${festival.ussd ? 'mt-14' : 'mt-20'} text-center font-semibold text-lime`}>{festival.allAccess}</p>
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((ticket, i) => (
             <li key={ticket.id}>

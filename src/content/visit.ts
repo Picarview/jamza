@@ -15,6 +15,9 @@ export const bedasHotel = {
 
 /** Only answers we actually know. Add more as details are confirmed. */
 export const faqs = [
+  ...(festival.ussd
+    ? [{ q: 'How do I buy tickets?', a: `Dial ${festival.ussd} on any phone and follow the prompts. No data needed.` }]
+    : []),
   { q: 'What does my ticket cover?', a: festival.allAccess },
   {
     q: 'Can I come for just one part?',
