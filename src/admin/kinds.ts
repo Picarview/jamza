@@ -8,6 +8,7 @@ export const kindMeta: Record<InboxKind, { label: string; tone: 'plum' | 'green'
   vendor: { label: 'Vendor', tone: 'gold' },
   'sales-team': { label: 'Sales team', tone: 'green' },
   voucher: { label: 'Voucher', tone: 'gold' },
+  'open-decks': { label: 'Open decks', tone: 'plum' },
 };
 
 export const ago = (iso: string) => {

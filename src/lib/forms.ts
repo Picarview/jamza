@@ -17,7 +17,7 @@ export type Field = {
   half?: boolean;
 };
 
-export type FormKind = 'shop' | 'merch' | 'shuttle' | 'vendor' | 'sales-team' | 'voucher';
+export type FormKind = 'shop' | 'merch' | 'shuttle' | 'vendor' | 'sales-team' | 'voucher' | 'open-decks';
 
 const contact: Field[] = [
   { name: 'name', label: 'Full name', required: true, autoComplete: 'name', maxLength: 100, half: true },
@@ -69,6 +69,28 @@ export const forms: Record<
       { name: 'category', label: 'What do you sell?', type: 'select', required: true, options: ['Fashion & accessories', 'Beauty & wellness', 'Art & prints', 'Crafts & homeware', 'Books & stationery', 'Other (not food or drink)'] },
       { name: 'socials', label: 'Instagram or website', maxLength: 200, placeholder: '@yourbrand' },
       { name: 'about', label: 'Tell us about your products', type: 'textarea', required: true, maxLength: 2000 },
+    ],
+  },
+  'open-decks': {
+    title: 'Open decks',
+    subject: (v) => `Open decks — ${v.djName || v.name}`,
+    sent: 'Thanks! We’ll listen to your mix and be in touch.',
+    fields: [
+      ...contact,
+      { name: 'djName', label: 'DJ name', required: true, maxLength: 100, half: true },
+      {
+        name: 'level',
+        label: 'How long have you been DJing?',
+        type: 'select',
+        required: true,
+        half: true,
+        options: ['Just starting out', 'Under 1 year', '1–3 years', '3+ years'],
+      },
+      { name: 'sound', label: 'Your sound', maxLength: 200, placeholder: 'e.g. Amapiano, afro house, highlife, techno' },
+      { name: 'mix', label: 'Link to a mix or clip', required: true, maxLength: 300, placeholder: 'SoundCloud, Mixcloud, Instagram, YouTube…' },
+      { name: 'socials', label: 'Instagram or other socials', maxLength: 200, placeholder: 'Optional' },
+      { name: 'gear', label: 'Do you have your own controller?', type: 'select', options: ['Yes', 'No', 'I can bring a USB'] },
+      { name: 'about', label: 'Anything else we should know?', type: 'textarea', maxLength: 1000, placeholder: 'Optional' },
     ],
   },
   'sales-team': {

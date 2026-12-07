@@ -4,6 +4,7 @@
  * Updated 19 Nov: Esi Baby out; MVSSY ("Massy") joins the main artists; Qany joins the guests.
  * Updated 24 Nov: photos and bios for Akoto and QANY.
  * Updated 3 Dec: Akoto out; Eazy D joins as an After Party DJ (tier 'dj').
+ * Updated 7 Dec: DJs Safo NP and SUPA.SED (duo).
  */
 export type Photo = { src: string; width: number; height: number };
 
@@ -215,6 +216,33 @@ const entries: Entry[] = [
       'Eazy D is an Enby creative, DJ and curator from Accra, Ghana. They’re rooted in the creative ecosystem and alternative underground scene in Accra, working and collaborating with women and queer creatives.',
       'Sonically, Eazy D plays African Electronic Dance Music with a highlight on Ghanaian electronic and alternative music, blending genres with a focus on pushing the sounds of young and seasoned Ghanaian artists.',
       'Eazy D owns and runs one of the only women-led sound systems in Accra, Eazy D Soundsystem, which also facilitates DJ workshops and trainings for women and nonbinary DJs and women in sound. They also curate GBUSHKE, an alternative rave experience.',
+    ],
+  },
+  {
+    slug: 'safo-np',
+    name: 'Safo NP',
+    role: 'DJ, producer & artist · Queen Mother of Highlife Techno',
+    tier: 'dj',
+    handle: '',
+    photos: [photo('safo-np', 1280, 1600)],
+    bio: [
+      'DJ. Artist. Producer. Queen Mother of Highlife Techno.',
+      'Safo NP is a Ghanaian DJ, music producer and artist whose musical identity sits at the intersection of electronic production and Ghanaian musical expression.',
+      'With a production catalogue dating back to 2017 and projects spanning original productions, collaborations and reinterpretations, she has steadily developed a sound she identifies as Highlife Techno.',
+      'From her NP Instrumentalz projects to releases such as Black Wifey and her Highlife Techno Edit of Fake Love, her work offers an interesting perspective on the possibilities of African electronic music.',
+      'Experience her signature sound, Highlife Techno, through original productions, exclusive edits, abstract textures and trippy rhythms. Expect a journey that starts deep and ends somewhere else entirely.',
+    ],
+  },
+  {
+    slug: 'supa-sed',
+    name: 'SUPA.SED',
+    role: 'Electronic DJ duo · SUPASAMA & DAVINA.SED',
+    tier: 'dj',
+    handle: '',
+    photos: [photo('supa-sed', 718, 1080), photo('supa-sed-2', 810, 1080)],
+    bio: [
+      'Meet SUPASAMA and DAVINA.SED, an electronic music DJ duo based in Ghana.',
+      'SUPA.SED believes that music is a journey of feeling, and each set is bound to have you dancing between the peaks and the lows: the lightness, depth and moments of release and reflection.',
     ],
   },
 ];

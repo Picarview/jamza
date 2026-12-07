@@ -45,7 +45,7 @@ export async function sendLetter(_: LetterState, form: FormData): Promise<Letter
   return { status: 'sent', message: 'Your letter is on its way to the JAMZA! team.' };
 }
 
-/** Shop, shuttle, vendor and sales-team forms → admin inbox. */
+/** Shop, shuttle, vendor, sales-team and open-decks forms → admin inbox. */
 export async function submitForm(kind: FormKind, _: LetterState, form: FormData): Promise<LetterState> {
   const config = forms[kind];
   if (!config) return { status: 'error', message: 'Unknown form.' };
@@ -147,7 +147,8 @@ export async function submitForm(kind: FormKind, _: LetterState, form: FormData)
     p_message: `[${config.title}]\n\n${body}`.slice(0, 5000),
   };
   let { error } = kind === 'voucher' ? { error: { code: 'PGRST202', message: '' } } : await client.rpc('jamza_submit', { p_kind: kind, ...message });
-  if (error && missing(error.code)) ({ error } = await client.rpc('jamza_submit_message', message));
+  // New form kinds (e.g. open-decks) before the database knows them: deliver as a plain message.
+  if (error && (missing(error.code) || /Unknown form/.test(error.message ?? ''))) ({ error } = await client.rpc('jamza_submit_message', message));
   if (error) return { status: 'error', message: busy(error.message) };
   return { status: 'sent', message: config.sent ?? 'We’ve got it — the JAMZA! team will be in touch by email.' };
 }

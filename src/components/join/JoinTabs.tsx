@@ -2,8 +2,8 @@
 
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
-import { ArrowUpRight01Icon, Call02Icon, CheckmarkCircle02Icon, Money03Icon, Store01Icon, WhatsappIcon } from '@hugeicons/core-free-icons';
-import { salesTeam, vendors } from '@/content/join';
+import { ArrowUpRight01Icon, Call02Icon, CheckmarkCircle02Icon, HeadphonesIcon, Money03Icon, Store01Icon, WhatsappIcon } from '@hugeicons/core-free-icons';
+import { openDecks, salesTeam, vendors } from '@/content/join';
 import { brand } from '../Brand';
 import { FormCard } from '../FormCard';
 import { Icon } from '../Icon';
@@ -11,6 +11,7 @@ import { Icon } from '../Icon';
 const tabs = [
   { id: 'sales-team', label: 'Ticket Sales Team', icon: Money03Icon },
   { id: 'vendors', label: 'Vendors', icon: Store01Icon },
+  { id: 'open-decks', label: 'Open Decks', icon: HeadphonesIcon },
 ] as const;
 
 type Tab = (typeof tabs)[number]['id'];
@@ -19,11 +20,11 @@ export function JoinTabs({ vendorDeadline }: { vendorDeadline: string }) {
   const deadlineLabel = new Date(vendorDeadline).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const [tab, setTab] = useState<Tab>('sales-team');
 
-  // Deep links: /join#vendors opens the vendor tab.
+  // Deep links: /join#vendors or /join#open-decks open that tab.
   useEffect(() => {
     const fromHash = () => {
       const h = location.hash.slice(1);
-      if (h === 'vendors' || h === 'sales-team') setTab(h);
+      if (h === 'vendors' || h === 'sales-team' || h === 'open-decks') setTab(h);
     };
     fromHash();
     window.addEventListener('hashchange', fromHash);
@@ -34,11 +35,13 @@ export function JoinTabs({ vendorDeadline }: { vendorDeadline: string }) {
   const info =
     tab === 'sales-team'
       ? { title: `Earn ${salesTeam.commission}% on every ticket`, pitch: salesTeam.pitch, points: salesTeam.points }
-      : { title: 'Calling all vendors', pitch: vendors.pitch, points: [`Sign-up closes ${deadlineLabel}.`, ...vendors.points] };
+      : tab === 'open-decks'
+        ? { title: 'Female open decks', pitch: openDecks.pitch, points: openDecks.points }
+        : { title: 'Calling all vendors', pitch: vendors.pitch, points: [`Sign-up closes ${deadlineLabel}.`, ...vendors.points] };
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6">
-      <div role="tablist" aria-label="Ways to get involved" className="glass mx-auto flex w-fit rounded-full p-1.5">
+      <div role="tablist" aria-label="Ways to get involved" className="glass mx-auto flex w-fit max-w-full flex-wrap justify-center rounded-[1.75rem] p-1.5 sm:rounded-full">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -84,6 +87,8 @@ export function JoinTabs({ vendorDeadline }: { vendorDeadline: string }) {
           </div>
           {tab === 'sales-team' ? (
             <FormCard kind="sales-team" submitLabel="Apply to join" note="We’ll email you your sales code and next steps." />
+          ) : tab === 'open-decks' ? (
+            <FormCard kind="open-decks" submitLabel="Sign me up" note="We listen to every mix and contact selected DJs." />
           ) : (
             <div className="relative rounded-[2rem] bg-cream p-6 text-plum shadow-[14px_18px_0_rgb(0_0_0/0.3)] sm:p-9">
               {vendorsClosed ? (

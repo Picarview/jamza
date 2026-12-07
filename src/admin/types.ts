@@ -2,7 +2,7 @@
  * Admin data model. These shapes mirror the Supabase tables the admin will use once connected,
  * so swapping the demo backend for Supabase doesn't touch any screen.
  */
-export type InboxKind = 'letter' | 'shop' | 'merch' | 'shuttle' | 'vendor' | 'sales-team' | 'voucher';
+export type InboxKind = 'letter' | 'shop' | 'merch' | 'shuttle' | 'vendor' | 'sales-team' | 'voucher' | 'open-decks';
 export type InboxStatus = 'new' | 'read' | 'done';
 
 export type Message = {

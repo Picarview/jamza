@@ -24,3 +24,13 @@ export const vendors = {
     'Selected vendors hear from us with fees and packages.',
   ],
 };
+
+export const openDecks = {
+  pitch:
+    'Calling female DJs: get on the decks at the JAMZA! After Party. New or seasoned, if you’ve got a sound, we want to hear it.',
+  points: [
+    'Open to female DJs of every level.',
+    'Share a mix or a clip so we can hear your sound.',
+    'We’ll get in touch with selected DJs with the details.',
+  ],
+};

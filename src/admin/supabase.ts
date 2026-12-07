@@ -18,7 +18,7 @@ export function adminClient(): SupabaseClient | null {
 }
 
 type Row = Record<string, unknown>;
-const kinds: InboxKind[] = ['letter', 'shop', 'merch', 'shuttle', 'vendor', 'sales-team', 'voucher'];
+const kinds: InboxKind[] = ['letter', 'shop', 'merch', 'shuttle', 'vendor', 'sales-team', 'voucher', 'open-decks'];
 
 /* ---------- Messages ---------- */
 
