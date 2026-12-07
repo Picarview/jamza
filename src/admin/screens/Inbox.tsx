@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { CheckmarkCircle02Icon, Delete02Icon, MailReply01Icon, Ticket02Icon } from '@hugeicons/core-free-icons';
 import { Icon } from '@/components/Icon';
 import { ago, kindMeta } from '../kinds';
+import { isSpam } from '../spam';
 import { useAdmin } from '../store';
 import type { InboxKind, InboxStatus, Message } from '../types';
 import { Badge, Button, Card, Drawer, PageTitle } from '../ui';
@@ -95,7 +96,7 @@ export function Inbox() {
   const { db, save } = useAdmin();
   const params = useSearchParams();
   const router = useRouter();
-  const [kind, setKind] = useState<InboxKind | 'all'>((params.get('kind') as InboxKind) || 'all');
+  const [kind, setKind] = useState<InboxKind | 'all' | 'spam'>((params.get('kind') as InboxKind) || 'all');
   const [status, setStatus] = useState<InboxStatus | 'all'>('all');
   const [selected, setSelected] = useState<string | null>(params.get('id'));
   const [narrow, setNarrow] = useState(false);
@@ -109,14 +110,18 @@ export function Inbox() {
   }, []);
 
   const list = useMemo(
-    () => db.messages.filter((m) => (kind === 'all' || m.kind === kind) && (status === 'all' || m.status === status)),
+    () =>
+      db.messages.filter(
+        (m) => (kind === 'spam' ? isSpam(m) : !isSpam(m) && (kind === 'all' || m.kind === kind)) && (status === 'all' || m.status === status),
+      ),
     [db.messages, kind, status],
   );
+  const real = useMemo(() => db.messages.filter((m) => !isSpam(m)), [db.messages]);
   const current = db.messages.find((m) => m.id === selected) ?? null;
 
   const open = (m: Message) => {
     setSelected(m.id);
-    router.replace(`/admin/inbox?id=${m.id}${kind !== 'all' ? `&kind=${kind}` : ''}`, { scroll: false });
+    router.replace(`/admin/inbox?id=${m.id}${kind !== 'all' && kind !== 'spam' ? `&kind=${kind}` : ''}`, { scroll: false });
     if (m.status === 'new') void run(() => save('messages', { ...m, status: 'read' }));
   };
 
@@ -131,9 +136,18 @@ export function Inbox() {
         {(['all', ...Object.keys(kindMeta)] as (InboxKind | 'all')[]).map((k) => (
           <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)} className={chip(kind === k)}>
             {k === 'all' ? 'Everything' : kindMeta[k].label}
-            <span className="ml-1.5 opacity-60">{k === 'all' ? db.messages.length : db.messages.filter((m) => m.kind === k).length}</span>
+            <span className="ml-1.5 opacity-60">{real.filter((m) => k === 'all' || m.kind === k).length}</span>
           </button>
         ))}
+        <button
+          type="button"
+          aria-pressed={kind === 'spam'}
+          onClick={() => setKind('spam')}
+          title="Sales pitches and bot messages. Nothing is deleted; check here if you're expecting something."
+          className={chip(kind === 'spam')}
+        >
+          Likely spam <span className="ml-1.5 opacity-60">{db.messages.length - real.length}</span>
+        </button>
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">

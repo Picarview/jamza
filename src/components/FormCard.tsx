@@ -7,6 +7,7 @@ import { submitForm, type LetterState } from '@/app/actions';
 import { forms, type FormKind } from '@/lib/forms';
 import { brand } from './Brand';
 import { Icon } from './Icon';
+import { OpenedAt } from './OpenedAt';
 
 const input =
   'mt-2 w-full rounded-2xl border-2 border-plum/15 bg-white px-4 py-3 text-base text-plum placeholder:text-plum/35 transition-colors focus:border-plum focus:outline-none';
@@ -59,6 +60,7 @@ export function FormCard({
             <label className="hidden" aria-hidden>
               Website <input name="website" tabIndex={-1} autoComplete="off" />
             </label>
+            <OpenedAt />
             {before}
             <div className="grid gap-5 sm:grid-cols-2">
               {config.fields.map((f) => {

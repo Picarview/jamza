@@ -9,6 +9,7 @@ import { HalfMoons } from '../HalfMoons';
 import { Icon } from '../Icon';
 import { Reveal } from '../Reveal';
 import { brand } from '../Brand';
+import { OpenedAt } from '../OpenedAt';
 
 const reasons = ['Tickets & groups', 'I want to perform', 'Let’s partner up', 'Just saying hi'];
 
@@ -81,6 +82,7 @@ export function Letter({ email }: { email: string }) {
                   <label className="hidden" aria-hidden>
                     Website <input name="website" tabIndex={-1} autoComplete="off" />
                   </label>
+                  <OpenedAt />
                   <input type="hidden" name="subject" value={reason} />
 
                   <p className="display text-4xl leading-none">Dear JAMZA!,</p>

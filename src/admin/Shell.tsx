@@ -21,6 +21,7 @@ import {
 } from '@hugeicons/core-free-icons';
 import { Icon } from '@/components/Icon';
 import { SignIn } from './SignIn';
+import { isSpam } from './spam';
 import { AdminProvider, LIVE_COLLECTIONS, useAdmin } from './store';
 import type { CollectionKey } from './types';
 
@@ -42,7 +43,7 @@ function Frame({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { db, mode, reset, auth, signOut } = useAdmin();
   const visible = nav.filter((n) => mode === 'demo' || !n.data || LIVE_COLLECTIONS.includes(n.data as CollectionKey));
-  const unread = db.messages.filter((m) => m.status === 'new').length;
+  const unread = db.messages.filter((m) => m.status === 'new' && !isSpam(m)).length;
   const isActive = (href: string) => (href === '/admin' ? pathname === href : pathname.startsWith(href));
 
   const links = (where: 'side' | 'top') => visible.map((item) => {

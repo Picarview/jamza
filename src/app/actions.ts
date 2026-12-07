@@ -7,6 +7,7 @@ import { readPublicConfig } from '@/lib/env';
 import { getPublicClient } from '@/lib/supabase';
 import { forms, VOUCHER_PATTERN, type FormKind } from '@/lib/forms';
 import { getPublicContent } from '@/lib/content';
+import { looksLikeSpam, markSubject, tooFast } from '@/lib/spam';
 
 export type LetterState = { status: 'idle' | 'sent' | 'error'; message: string };
 
@@ -14,7 +15,10 @@ const limits = { name: 100, email: 200, subject: 160, message: 5000 } as const;
 
 /** Send a contact message through the existing rate-limited Supabase function. */
 export async function sendLetter(_: LetterState, form: FormData): Promise<LetterState> {
-  if (String(form.get('website') ?? '').trim()) return { status: 'sent', message: 'Sent!' }; // honeypot
+  // Bots: filled the hidden field, or sent it faster than anyone can type. Pretend it worked.
+  if (String(form.get('website') ?? '').trim() || tooFast(form.get('openedAt'))) {
+    return { status: 'sent', message: 'Your letter is on its way to the JAMZA! team.' };
+  }
   const values = {} as Record<keyof typeof limits, string>;
   for (const [key, max] of Object.entries(limits) as [keyof typeof limits, number][]) {
     const value = String(form.get(key) ?? '').trim();
@@ -31,7 +35,8 @@ export async function sendLetter(_: LetterState, form: FormData): Promise<Letter
   const { error } = await client.rpc('jamza_submit_message', {
     p_name: values.name,
     p_email: values.email,
-    p_subject: values.subject,
+    // Sales pitches still arrive, but tucked away under "Likely spam" in the inbox.
+    p_subject: markSubject(values.subject, looksLikeSpam(values.subject, values.message, values.name)),
     p_message: values.message,
   });
   if (error) {
@@ -49,7 +54,7 @@ export async function sendLetter(_: LetterState, form: FormData): Promise<Letter
 export async function submitForm(kind: FormKind, _: LetterState, form: FormData): Promise<LetterState> {
   const config = forms[kind];
   if (!config) return { status: 'error', message: 'Unknown form.' };
-  if (String(form.get('website') ?? '').trim()) return { status: 'sent', message: 'Sent!' }; // honeypot
+  if (String(form.get('website') ?? '').trim() || tooFast(form.get('openedAt'))) return { status: 'sent', message: 'Sent!' }; // bots
 
   const values: Record<string, string> = {};
   for (const field of config.fields) {
@@ -143,7 +148,7 @@ export async function submitForm(kind: FormKind, _: LetterState, form: FormData)
   const message = {
     p_name: name.slice(0, 100),
     p_email: values.email,
-    p_subject: config.subject(values).slice(0, 160),
+    p_subject: markSubject(config.subject(values), kind !== 'voucher' && looksLikeSpam(config.subject(values), body, name)).slice(0, 160),
     p_message: `[${config.title}]\n\n${body}`.slice(0, 5000),
   };
   let { error } = kind === 'voucher' ? { error: { code: 'PGRST202', message: '' } } : await client.rpc('jamza_submit', { p_kind: kind, ...message });

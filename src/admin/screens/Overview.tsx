@@ -7,11 +7,13 @@ import { festival } from '@/content/festival';
 import { ago, kindMeta } from '../kinds';
 import { useAdmin } from '../store';
 import { Badge, Card, PageTitle } from '../ui';
+import { isSpam } from '../spam';
 
 export function Overview() {
   const { db, mode } = useAdmin();
   const days = Math.max(0, Math.ceil((new Date(festival.startsAt).getTime() - Date.now()) / 86_400_000));
-  const unread = db.messages.filter((m) => m.status === 'new');
+  const real = db.messages.filter((m) => !isSpam(m));
+  const unread = real.filter((m) => m.status === 'new');
   const preorders = db.messages.filter((m) => m.kind === 'shop' || m.kind === 'merch');
   const redeemed = db.vouchers.reduce((a, v) => a + v.uses, 0);
   const capacity = db.vouchers.reduce((a, v) => a + v.maxUses, 0);
@@ -57,7 +59,7 @@ export function Overview() {
             </Link>
           </div>
           <ul className="mt-4 divide-y divide-plum/10">
-            {db.messages.slice(0, 5).map((m) => (
+            {real.slice(0, 5).map((m) => (
               <li key={m.id}>
                 <Link href={`/admin/inbox?id=${m.id}`} className="flex items-center gap-3 py-3 hover:opacity-80">
                   <span className={`size-2 shrink-0 rounded-full ${m.status === 'new' ? 'bg-tomato' : 'bg-transparent'}`} />
@@ -71,7 +73,7 @@ export function Overview() {
                 </Link>
               </li>
             ))}
-            {!db.messages.length && <li className="py-6 text-center text-plum/50">Nothing yet.</li>}
+            {!real.length && <li className="py-6 text-center text-plum/50">Nothing yet.</li>}
           </ul>
         </Card>
 
