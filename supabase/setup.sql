@@ -1049,6 +1049,12 @@ revoke all on function public.jamza_submit(text,text,text,text,text) from public
 grant execute on function public.jamza_submit(text,text,text,text,text) to anon, authenticated;
 
 -- DJs (the site reads the lineup from its content files; this keeps the database in step).
+-- DJs need the 'dj' billing tier (also set by 20261203000000_jamza_djs.sql; repeated here so this
+-- file works on its own).
+alter table public.jamza_artists drop constraint if exists picarview_artists_tier_check;
+alter table public.jamza_artists drop constraint if exists jamza_artists_tier_check;
+alter table public.jamza_artists add constraint jamza_artists_tier_check check (tier in ('main','guest','dj'));
+
 insert into public.jamza_artists (id, slug, name, role, tier, handle, image, bio, visible, sort) values
   ('safo-np', 'safo-np', 'Safo NP', 'DJ, producer & artist · Queen Mother of Highlife Techno', 'dj', '', '/images/artists/safo-np.webp',
    'DJ. Artist. Producer. Queen Mother of Highlife Techno.
