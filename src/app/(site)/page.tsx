@@ -8,6 +8,7 @@ import { Lineup } from '@/components/home/Lineup';
 import { DJs } from '@/components/home/DJs';
 import { DressCode } from '@/components/home/DressCode';
 import { HouseBand } from '@/components/home/HouseBand';
+import { Setlist } from '@/components/home/Setlist';
 import { StoryReel } from '@/components/home/StoryReel';
 import { Tickets } from '@/components/home/Tickets';
 import { LastTime } from '@/components/home/LastTime';
@@ -28,6 +29,7 @@ export default async function Home() {
       <Tickets ticketUrl={settings.ticketUrl} communityPrice={settings.communityPrice} tickets={tickets} />
       <Lineup artists={lineup} />
       <HouseBand />
+      <Setlist />
       <DJs djs={lineup.filter((a) => a.tier === 'dj')} />
       <DressCode />
       <StoryReel />
