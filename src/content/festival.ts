@@ -20,7 +20,7 @@ export const festival = {
   // Ghana is on GMT all year.
   startsAt: '2026-12-19T12:00:00Z',
   hours: '12PM – 5AM',
-  dressCode: 'Purple, cream, red or green',
+  dressCode: 'African print in purple, cream, red or green',
   // Official colours. Wear any of them, or combine them in African print.
   dressColours: [
     { name: 'Purple', hex: '#580e79' },

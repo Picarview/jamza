@@ -5,6 +5,7 @@
  * Updated 24 Nov: photos and bios for Akoto and QANY.
  * Updated 3 Dec: Akoto out; Eazy D joins as an After Party DJ (tier 'dj').
  * Updated 7 Dec: DJs Safo NP and SUPA.SED (duo).
+ * Updated 12 Dec: Enam out (away on the day).
  */
 export type Photo = { src: string; width: number; height: number };
 
@@ -178,19 +179,6 @@ const entries: Entry[] = [
     bio: [
       'Seyram Aveh, known as Seyword, is a Ghanaian spoken-word poet, storyteller, and student leader. Her work explores themes of identity, society, patriotism, and personal reflection, with performances including “Gold Coast Echoes” and “Shine Ghana.”',
       'Beyond her creative work, Seyram is passionate about leadership and student advocacy. Through both her art and leadership, she seeks to inspire, empower, and create meaningful conversations within her community.',
-    ],
-  },
-  {
-    slug: 'enam',
-    name: 'Enam',
-    role: 'Afro-spiritual vocalist',
-    tier: 'guest',
-    handle: 'enammusic__',
-    photos: [photo('enam', 1082, 1400)],
-    bio: [
-      'Enam Keteku Angela, popularly known as Enam (HADZIVODUSHI), is a powerful vocalist from Ghana, West Africa. Her genre of music is called Afro-spiritual, influenced by the Hadzivodushis (sound goddesses) of the “Yeweh shrine”.',
-      'Enam started her musical journey from the shrine; her love for music grew stronger when she was singing with her great-grandmothers in the shrines in early childhood. This is not your regular music but chants woven in the frequency and vibrations of a higher dimension, to offer general healing and connection to the cosmic realms and planes.',
-      'Enam the HADZIVODUSHI aspires to continue her ancestral genre of music and make it available to the whole world. Despite her versatility over the years, Enam has been mainly consistent and known for her unique smooth vocals and thick blond locs.',
     ],
   },
   {

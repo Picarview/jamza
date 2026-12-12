@@ -15,5 +15,4 @@ export const starterPartners = [
   { name: 'GTP', image: '/images/partners/gtp.webp', tagline: 'Life. Styled.' },
   { name: 'Icewise', image: '/images/partners/icewise.webp' },
   { name: 'Panford', image: '/images/partners/panford.webp' },
-  { name: 'World G3nius', image: '/images/partners/world-g3nius.webp' },
 ].map((p, i) => ({ id: `starter-${i}`, url: '', tagline: '', ...p }));

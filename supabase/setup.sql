@@ -463,11 +463,6 @@ Her philosophy is simple: live freely, love openly, and let others do the same.'
   ('seyram', 'seyram', 'Seyram', 'Spoken-word poet', 'guest', 'sey.word', '/images/artists/seyram.webp', 'Seyram Aveh, known as Seyword, is a Ghanaian spoken-word poet, storyteller, and student leader. Her work explores themes of identity, society, patriotism, and personal reflection, with performances including “Gold Coast Echoes” and “Shine Ghana.”
 
 Beyond her creative work, Seyram is passionate about leadership and student advocacy. Through both her art and leadership, she seeks to inspire, empower, and create meaningful conversations within her community.', true, 13),
-  ('enam', 'enam', 'Enam', 'Afro-spiritual vocalist', 'guest', 'enammusic__', '/images/artists/enam.webp', 'Enam Keteku Angela, popularly known as Enam (HADZIVODUSHI), is a powerful vocalist from Ghana, West Africa. Her genre of music is called Afro-spiritual, influenced by the Hadzivodushis (sound goddesses) of the “Yeweh shrine”.
-
-Enam started her musical journey from the shrine; her love for music grew stronger when she was singing with her great-grandmothers in the shrines in early childhood. This is not your regular music but chants woven in the frequency and vibrations of a higher dimension, to offer general healing and connection to the cosmic realms and planes.
-
-Enam the HADZIVODUSHI aspires to continue her ancestral genre of music and make it available to the whole world. Despite her versatility over the years, Enam has been mainly consistent and known for her unique smooth vocals and thick blond locs.', true, 14),
   ('qany', 'qany', 'QANY', 'Beatboxer, photographer & drummer', 'guest', 'q.a.n.y_musichub', '/images/artists/qany.webp', 'QANY is a Ghanaian beatboxer, photographer and drummer. She is the CEO of QANY’s Hub, a hub that provides photography, music classes and swimming lessons.', true, 15)
 on conflict (id) do nothing;
 
@@ -482,8 +477,7 @@ insert into public.jamza_partners (id, name, url, image, tagline, visible, sort)
   ('kobena-africa', 'Kobena Africa', '', '/images/partners/kobena-africa.webp', '', true, 8),
   ('gtp', 'GTP', '', '/images/partners/gtp.webp', 'Life. Styled.', true, 9),
   ('icewise', 'Icewise', '', '/images/partners/icewise.webp', '', true, 10),
-  ('panford', 'Panford', '', '/images/partners/panford.webp', '', true, 11),
-  ('world-g3nius', 'World G3nius', '', '/images/partners/world-g3nius.webp', '', true, 12)
+  ('panford', 'Panford', '', '/images/partners/panford.webp', '', true, 11)
 on conflict (id) do nothing;
 
 insert into public.jamza_products (id, name, section, price, image, sizes, blurb, visible, sort) values
